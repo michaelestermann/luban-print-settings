@@ -1894,7 +1894,7 @@
                     "label": "Small Top/Bottom Width",
                     "description": "Small top/bottom regions are filled with walls instead of the default top/bottom pattern. This helps to avoids jerky motions. Off for the topmost (air-exposed) layer by default (see 'Small Top/Bottom On Surface').",
                     "value": "skin_line_width * 2",
-                    "default_value": 1,
+                    "default_value": 0,
                     "minimum_value": "0",
                     "maximum_value_warning": "skin_line_width * 10",
                     "type": "float",
@@ -2521,7 +2521,7 @@
                     "label": "Infill Skin Support",
                     "description": "Print a solid infill pattern just below skin to avoid printing the skin over air.",
                     "type": "bool",
-                    "default_value": true,
+                    "default_value": false,
                     "value": "infill_sparse_density < 40 and gradual_infill_steps == 0 and infill_sparse_thickness == layer_height",
                     "enabled": "infill_sparse_density > 0 and top_layers > 0",
                     "settable_per_mesh": true,
@@ -7029,7 +7029,7 @@
                     "label": "Skirt Height",
                     "description": "Printing the innermost skirt line with multiple layers makes it easy to remove the skirt.",
                     "type": "int",
-                    "default_value": 3,
+                    "default_value": 1,
                     "value": "3 if resolveOrValue('skirt_gap') > 0.0 else 1",
                     "minimum_value": "1",
                     "maximum_value_warning": "10",
@@ -7162,7 +7162,7 @@
                     "description": "Swap print order of the innermost and second innermost brim lines. This improves brim removal.",
                     "type": "bool",
                     "enabled": "resolveOrValue('adhesion_type') == 'brim'",
-                    "default_value": true,
+                    "default_value": false,
                     "limit_to_extruder": "skirt_brim_extruder_nr",
                     "settable_per_mesh": false,
                     "settable_per_extruder": true
@@ -7681,7 +7681,7 @@
                     "label": "Raft Wall Count",
                     "description": "The number of contours to print around the linear pattern of the raft.",
                     "type": "int",
-                    "default_value": 1,
+                    "default_value": 0,
                     "minimum_value": "0",
                     "enabled": "resolveOrValue('adhesion_type') == 'raft'",
                     "settable_per_mesh": false,
@@ -8618,7 +8618,7 @@
                     "label": "Enable Fluid Motion",
                     "description": "When enabled tool paths are corrected for printers with smooth motion planners. Small movements that deviate from the general tool path direction are smoothed to improve fluid motions.",
                     "type": "bool",
-                    "default_value": true
+                    "default_value": false
                 },
                 "meshfix_fluid_motion_shift_distance":
                 {
@@ -9877,7 +9877,7 @@
                     "label": "Group Outer Walls",
                     "description": "Outer walls of different islands in the same layer are printed in sequence. When enabled the amount of flow changes is limited because walls are printed one type at a time, when disabled the number of travels between islands is reduced because walls in the same islands are grouped.",
                     "type": "bool",
-                    "default_value": true,
+                    "default_value": false,
                     "settable_per_mesh": true
                 },
                 "retraction_during_travel_ratio":
